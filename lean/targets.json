@@ -24,6 +24,30 @@
           "value": "该式把命题 3.40 对所有长度合计的结果细化到每一种连续段长度和部件大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The left and right missing neighbors allow a block at either list boundary. The empty composition has no admissible mark, the zero white weight gives one tiling, and negative weights give zero.",
+        "correspondence": {
+          "conclusion": "The integer equality is the paper’s second difference with coefficients 1, −2 and 1 at the three residual weights, for every admitted parameter choice.",
+          "correspondence": "Source and Lean agree on the ordered compositions, marks, both maximality tests, signed tiling convention, and exact equality. The English and Chinese publication texts express the same proposition.",
+          "definitions": "The paper defines runs with zero boundary sentinels on p. 15 and defines two-toned tilings in Definition 1.1 on p. 1. The target models them by marked lists and a pair of ordered lists of white lengths.",
+          "hypotheses": "The weight n is nonnegative. Parts are positive and a run is nonempty, so k and ell are positive. All three tiling indices are signed.",
+          "reviewer": "site-review-U0A59Ud1gWuQapRsoWUmnirJYi22sIwlwypTKPiSbsc",
+          "scope": "The audited claim is the exact-length identity from Conjecture 3.44. Proposition 3.40 supplies definitions and context, and the other numbered or unnumbered questions of the paper have separate source locations.",
+          "source_statement": "Section 3.5, p. 16, Conjecture 3.44 equates the total number of length-l runs of k with three one-red tiling counts."
+        },
+        "dependencies": "The statement uses Mathlib list operations, natural and integer arithmetic and Nat.card. Definition 1.1 and the run convention around Proposition 3.40 supply its source semantics.",
+        "domains": "Natural numbers index the weight, the part size and the length, with strict positivity for the last two. The tiling counts accept integer white weights and both sides of the equality are integers.",
+        "evidence": {
+          "audit_sha256": "4c9cbe45e59fc63847880ea23dffa155f640532fcd5c9960fc96cbfbc697dc48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01a05790edfb035fbd50d5316ba2bcce874ec2fdb734c2f84234ec347ffc9b54"
+        },
+        "nonvacuity": "At n = k × ell the unique spanning mark is admitted and a(1,0) is one. For fixed weights the lists and possible starts are finite.",
+        "preparer": "site-publication-574ba937900be7448dcf5124c20a402bb4b0c6d9",
+        "reviewer": "site-review-U0A59Ud1gWuQapRsoWUmnirJYi22sIwlwypTKPiSbsc",
+        "source_sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3",
+        "target_digest": "1063458f50af5c9593a46dcf9e078af20c361e75fcd04b156f1db7f199c796f1"
+      },
       "source": {
         "authors": [
           "Robert Davis",
@@ -35,7 +59,7 @@
         "revision": "574ba937900be7448dcf5124c20a402bb4b0c6d9",
         "sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1063458f50af5c9593a46dcf9e078af20c361e75fcd04b156f1db7f199c796f1"
     }
   }

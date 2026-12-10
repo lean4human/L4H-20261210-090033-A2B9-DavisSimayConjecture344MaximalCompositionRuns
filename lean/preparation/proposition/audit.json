@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list has sum zero. A nonempty list of positive entries has positive sum, so zero has exactly the empty composition.",
+      "clause": "ordered-compositions",
+      "conclusion": "The weights and allowed lists in the run count agree with the paper’s compositions and the frozen statement.",
+      "definitions": "The ordered List ℕ preserves part order. The conjunction of strict entry positivity and list sum n gives precisely compositions of n.",
+      "dependencies": "The positivity, order and weight tests use natural-number comparisons, List membership and List.sum from the Mathlib environment.",
+      "hypotheses": "Every part is positive and the displayed target permits n equal to zero. No ordering restriction is imposed on the positive entries.",
+      "nonvacuity": "For positive n the list with sole entry n is permitted. Every bounded positive list has length at most n and every entry is at most n, giving a finite domain.",
+      "quantifiers": "The weight n ranges over all naturals. Each entry of each candidate list is checked by a universal membership condition.",
+      "scope_and_credit": "The list model encodes the compositions counted in Davis and Simay’s §3.5. The zero case expresses the standard empty composition convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With ell positive the length bound makes every marking a genuine nonempty block. The empty composition has no such start.",
+      "clause": "marked-occurrences-and-domain",
+      "conclusion": "Nat.card counts each admissible mark. Distinct admissible starts in one composition therefore add distinct occurrences to the left-hand side.",
+      "definitions": "The run-count subtype stores a pair of the list and its zero-based start i. List.drop and List.take identify the chosen block of length ell.",
+      "dependencies": "The run count comes from Nat.card of the list-and-start subtype. Finite list choices at fixed positive weight and bounded starts make this a finite cardinality.",
+      "hypotheses": "The target assumes strict positivity for k and ell. The subtype checks i + ell ≤ xs.length and uses List.replicate ell k for the chosen values.",
+      "nonvacuity": "For n = k × ell, the list of ell copies of k has the spanning mark starting at zero, so the count can be positive.",
+      "quantifiers": "The universal binders cover every natural n and every positive k and ell. A mark is a start in each eligible composition.",
+      "scope_and_credit": "The paper’s total across compositions includes each run of the specified length. Proposition 3.40 counts runs across all lengths and is contextual.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A left boundary at i = 0 passes the explicit disjunction. At the right boundary an absent element differs from some k, matching the source sentinel.",
+      "clause": "left-and-right-maximality",
+      "conclusion": "A marked block passes exactly when every existing immediately adjacent part differs from k, so the run has exactly the requested length.",
+      "definitions": "The left branch admits i = 0 and otherwise queries index i − 1. The right query at i + ell returns none at the list boundary.",
+      "dependencies": "The two tests rely on optional List indexing, the natural start index and the source convention of zero-valued boundary sentinels.",
+      "hypotheses": "The selected block is nonempty and entirely inside the list. Positivity of k makes the paper’s sentinel value zero differ from k.",
+      "nonvacuity": "For n = k × ell the spanning block has both sides empty and passes. A block strictly inside a longer constant run fails an adjacent test.",
+      "quantifiers": "For every admissible starting position the immediately adjacent slot on each side is tested when that slot exists.",
+      "scope_and_credit": "The two immediate-neighbor conditions are the run definition in §3.5 directly before Proposition 3.40. Both translations express these conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 both lists must be empty. The single red tile fills the only cell, yielding the value one.",
+      "clause": "single-red-tilings",
+      "conclusion": "The ordered pair representation and the position of the unit square recover each other, giving the same finite tiling count a(1,m).",
+      "definitions": "The two lists give the positive white tile lengths before and after the unique red unit tile. Inserting that tile between them gives the whole row of length m + 1.",
+      "dependencies": "The tiling model uses the paper’s Definition 1.1, natural list sums cast to integers, and the cardinality of a subtype of pairs.",
+      "hypotheses": "Definition 1.1 specializes to one red square. White pieces have positive lengths and may occupy either side of the square.",
+      "nonvacuity": "At positive m the first list can contain one white piece of length m and the second can be empty. Fixed m bounds both lists and their entries.",
+      "quantifiers": "For every nonnegative white weight m the two ordered white lists range over all tile lengths satisfying the weight condition.",
+      "scope_and_credit": "This is Davis and Simay’s one-red specialization of a(r,n) from Definition 1.1, including their a(r,0)=1 convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n < k × ell all three arguments are negative. At n = k × ell the first is zero and the other two remain negative.",
+      "clause": "signed-tiling-indices",
+      "conclusion": "Nat.card of an empty tiling subtype is zero. The target retains each signed residual until it reaches this tiling count.",
+      "definitions": "Each white-list sum is a natural cast to an integer. The defining equality with m produces an empty subtype for each negative m.",
+      "dependencies": "The proof of Proposition 3.40 uses the negative-index zero convention. Integer subtraction in the target and integer summation in the tiling type realize it.",
+      "hypotheses": "No lower bound on n − k × ell or either later index occurs in the conjecture. The two list sums in every tiling are nonnegative.",
+      "nonvacuity": "With n = 0 and k = ell = 1 the negative-index convention is active. With n = k × ell the value at zero is active.",
+      "quantifiers": "The tiling count accepts all integer weights m, including negative residuals produced for admissible n, k and ell.",
+      "scope_and_credit": "The signed semantics extends Definition 1.1 in the way illustrated by the proof of Proposition 3.40 on p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three arguments decrease in steps of k. At n = k × ell the first is zero and the remaining two are negative, so the integer right side is one and the spanning mark contributes once.",
+      "clause": "conjecture-3-44-equality",
+      "conclusion": "The exact integer equality uses the coefficients 1, −2 and 1 in that order. The target is the asserted proposition, suitable for a proof of the conjecture.",
+      "definitions": "The paper’s l is rendered as ell. The three one-red terms use n − kℓ, n − (ℓ+1)k and n − (ℓ+2)k as their arguments.",
+      "dependencies": "The equality uses the two finite cardinality counts of the target and integer addition, subtraction and multiplication. No prior proof is assumed in the target.",
+      "hypotheses": "The Lean antecedents impose only k > 0 and ell > 0 beyond the natural types of all three parameters.",
+      "nonvacuity": "The spanning-block case gives genuine nonzero counts and the middle term remains signed in the Lean expression at all parameter values.",
+      "quantifiers": "The identity is asserted for all nonnegative n and positive k and ell with the occurrence and tiling definitions above.",
+      "scope_and_credit": "The positive equality is Conjecture 3.44 in Davis and Simay’s 2020 preprint. The fixed dossier credits Simay’s earlier OEIS record and reports a later proof of the exact-length identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01a05790edfb035fbd50d5316ba2bcce874ec2fdb734c2f84234ec347ffc9b54",
+  "repository": "lean4human/L4H-20261210-090033-A2B9-DavisSimayConjecture344MaximalCompositionRuns",
+  "reviewer_operation": "site-review-U0A59Ud1gWuQapRsoWUmnirJYi22sIwlwypTKPiSbsc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for the entire exact-length equality of Conjecture 3.44 on p. 16, including the all-compositions occurrence count and all three residual indices. The audit also accounts for the run definition and the negative-index convention on p. 15, plus the one-red specialization and zero weight convention of Definition 1.1 on p. 1. Each quoted clause is a literal substring of the frozen README and its Lean fragment is a literal substring of the frozen target.",
+  "source_digest": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3",
+  "target_id": "proposition"
+}
