@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An ordered composition of $n$ is a list of positive integers with sum $n$. The empty list is the unique composition of $0$.",
+      "id": "ordered-compositions",
+      "lean_fragment": "(∀ part ∈ xs, 0 < part) ∧\n      xs.sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R(n,k,\\ell)$ be the total number of occurrences of maximal runs of exactly $\\ell$ consecutive parts equal to $k$ over all ordered compositions of $n$. A composition contributes once for each such occurrence. Is the following identity true for every nonnegative integer $n$ and all positive integers $k$ and $\\ell$?",
+      "id": "marked-occurrences-and-domain",
+      "lean_fragment": "∀ n k ell : ℕ, 0 < k → 0 < ell →\n    davisSimayRunCount n k ell =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A marked block of $\\ell$ parts equal to $k$ is maximal if any part immediately before it differs from $k$ and any part immediately after it also differs from $k$.",
+      "id": "left-and-right-maximality",
+      "lean_fragment": "((xs.drop i).take ell = List.replicate ell k) ∧\n      (i = 0 ∨ xs[i - 1]? ≠ some k) ∧\n      xs[i + ell]? ≠ some k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 0$, $a(1,m)$ counts tilings of a row of $m+1$ cells by exactly one red tile of length $1$ and white tiles of arbitrary positive integer lengths. In particular $a(1,0)=1$.",
+      "id": "single-red-tilings",
+      "lean_fragment": "(∀ part ∈ gaps.1, 0 < part) ∧\n      (∀ part ∈ gaps.2, 0 < part) ∧\n      (gaps.1.sum : ℤ) + (gaps.2.sum : ℤ) = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m<0$, set $a(1,m)=0$. The three residual indices are taken in the integers.",
+      "id": "signed-tiling-indices",
+      "lean_fragment": "def davisSimayOneRedTilings (m : ℤ) : Type :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(n,k,\\ell)=a(1,n-k\\ell)-2a\\bigl(1,n-(\\ell+1)k\\bigr)+a\\bigl(1,n-(\\ell+2)k\\bigr).\n$$",
+      "id": "conjecture-3-44-equality",
+      "lean_fragment": "davisSimayRunCount n k ell =\n      davisSimayOneRedCount ((n : ℤ) - (k : ℤ) * (ell : ℤ)) -\n        2 * davisSimayOneRedCount ((n : ℤ) - ((ell : ℤ) + 1) * (k : ℤ)) +\n        davisSimayOneRedCount ((n : ℤ) - ((ell : ℤ) + 2) * (k : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-574ba937900be7448dcf5124c20a402bb4b0c6d9",
+  "reading": {
+    "en": {
+      "contribution": "The target records a universal identity for marked starts with positive part size and run length. It expresses the corresponding one-red tiling counts at three signed weights.",
+      "credit": "Robert Davis and Greg Simay state Conjecture 3.44 in their 2020 preprint. The fixed TrureTuring dossier traces the earlier formula to Gregory L. Simay’s 2018 OEIS entry and reports a full-domain proof.",
+      "motivation": "Proposition 3.40 counts maximal runs of a fixed part size across all lengths. Distinguishing the length isolates the contribution of each possible block size.",
+      "statement": "Let $R(n,k,\\ell)$ be the total number of occurrences of maximal runs of exactly $\\ell$ consecutive parts equal to $k$ over all ordered compositions of $n$. A composition contributes once for each such occurrence. Is the following identity true for every nonnegative integer $n$ and all positive integers $k$ and $\\ell$?\n\n$$\nR(n,k,\\ell)=a(1,n-k\\ell)-2a\\bigl(1,n-(\\ell+1)k\\bigr)+a\\bigl(1,n-(\\ell+2)k\\bigr).\n$$",
+      "title": "Davis–Simay Conjecture 3.44 on maximal runs in integer compositions"
+    },
+    "zh": {
+      "contribution": "冻结目标以分拆和起点标记每次出现，给出该计数与三个带符号指标的一红砖铺法数之间的全称整数等式。",
+      "credit": "Robert Davis 与 Greg Simay 在 2020 年预印本陈述猜想 3.44。固定档案将较早的同一公式定位到 Gregory L. Simay 在 2018 年的 OEIS 记录，并记载覆盖全域的证明。",
+      "motivation": "命题 3.40 对给定部件值的极大连续段按所有长度合计。猜想 3.44 进一步要求对每个指定段长给出精确计数。",
+      "statement": "记 $R(n,k,\\ell)$ 为 $n$ 的所有有序分拆中，由恰好 $\\ell$ 个连续的 $k$ 组成的极大连续段的出现总次数。同一分拆中的每次出现分别计数。对每个非负整数 $n$ 和任意正整数 $k,\\ell$，下列等式是否成立？\n\n$$\nR(n,k,\\ell)=a(1,n-k\\ell)-2a\\bigl(1,n-(\\ell+1)k\\bigr)+a\\bigl(1,n-(\\ell+2)k\\bigr).\n$$",
+      "title": "Davis–Simay 猜想 3.44：整数有序分拆中的极大连续段"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090033-A2B9-DavisSimayConjecture344MaximalCompositionRuns",
+  "review_scope": {
+    "boundary_cases": "The left and right missing neighbors allow a block at either list boundary. The empty composition has no admissible mark, the zero white weight gives one tiling, and negative weights give zero.",
+    "correspondence": {
+      "conclusion": "The integer equality is the paper’s second difference with coefficients 1, −2 and 1 at the three residual weights, for every admitted parameter choice.",
+      "correspondence": "Source and Lean agree on the ordered compositions, marks, both maximality tests, signed tiling convention, and exact equality. The English and Chinese publication texts express the same proposition.",
+      "definitions": "The paper defines runs with zero boundary sentinels on p. 15 and defines two-toned tilings in Definition 1.1 on p. 1. The target models them by marked lists and a pair of ordered lists of white lengths.",
+      "hypotheses": "The weight n is nonnegative. Parts are positive and a run is nonempty, so k and ell are positive. All three tiling indices are signed.",
+      "reviewer": "site-review-U0A59Ud1gWuQapRsoWUmnirJYi22sIwlwypTKPiSbsc",
+      "scope": "The audited claim is the exact-length identity from Conjecture 3.44. Proposition 3.40 supplies definitions and context, and the other numbered or unnumbered questions of the paper have separate source locations.",
+      "source_statement": "Section 3.5, p. 16, Conjecture 3.44 equates the total number of length-l runs of k with three one-red tiling counts."
+    },
+    "dependencies": "The statement uses Mathlib list operations, natural and integer arithmetic and Nat.card. Definition 1.1 and the run convention around Proposition 3.40 supply its source semantics.",
+    "domains": "Natural numbers index the weight, the part size and the length, with strict positivity for the last two. The tiling counts accept integer white weights and both sides of the equality are integers.",
+    "nonvacuity": "At n = k × ell the unique spanning mark is admitted and a(1,0) is one. For fixed weights the lists and possible starts are finite.",
+    "preparer": "site-publication-574ba937900be7448dcf5124c20a402bb4b0c6d9",
+    "reviewer": "site-review-U0A59Ud1gWuQapRsoWUmnirJYi22sIwlwypTKPiSbsc",
+    "source_sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3",
+    "target_digest": "1063458f50af5c9593a46dcf9e078af20c361e75fcd04b156f1db7f199c796f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Davis",
+      "Greg Simay"
+    ],
+    "locator": "§3.5, Conjecture 3.44, printed and PDF p. 16. The run definition and negative-index convention are on p. 15 before and in Proposition 3.40. Definition 1.1 on p. 1 defines a(1,m).",
+    "path": "README.md",
+    "prior_credit": "Gregory L. Simay recorded the same identity as Conjecture 2 in OEIS A034007 on 20 February 2018. Davis and Simay restated it as Conjecture 3.44 in 2020. The TrureTuring dossier reports a proof of the full identity with marked occurrences and signed tiling indices.",
+    "revision": "574ba937900be7448dcf5124c20a402bb4b0c6d9",
+    "sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3"
+  },
+  "source_digest": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3",
+  "sources": {
+    "README.md": {
+      "sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A composition with a marked starting position for a maximal run. -/\ndef davisSimayMarkedRuns (n k ell : ℕ) : Type :=\n  { mark : List ℕ × ℕ //\n    let xs := mark.1\n    let i := mark.2\n    (∀ part ∈ xs, 0 < part) ∧\n      xs.sum = n ∧\n      i + ell ≤ xs.length ∧\n      ((xs.drop i).take ell = List.replicate ell k) ∧\n      (i = 0 ∨ xs[i - 1]? ≠ some k) ∧\n      xs[i + ell]? ≠ some k }\n\n/-- The white tiles to the left and right of the unique red unit tile. -/\ndef davisSimayOneRedTilings (m : ℤ) : Type :=\n  { gaps : List ℕ × List ℕ //\n    (∀ part ∈ gaps.1, 0 < part) ∧\n      (∀ part ∈ gaps.2, 0 < part) ∧\n      (gaps.1.sum : ℤ) + (gaps.2.sum : ℤ) = m }\n\nnoncomputable def davisSimayRunCount (n k ell : ℕ) : ℤ :=\n  (Nat.card (davisSimayMarkedRuns n k ell) : ℤ)\n\nnoncomputable def davisSimayOneRedCount (m : ℤ) : ℤ :=\n  (Nat.card (davisSimayOneRedTilings m) : ℤ)\n\n/-- Davis–Simay Conjecture 3.44, with signed tiling indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k ell : ℕ, 0 < k → 0 < ell →\n    davisSimayRunCount n k ell =\n      davisSimayOneRedCount ((n : ℤ) - (k : ℤ) * (ell : ℤ)) -\n        2 * davisSimayOneRedCount ((n : ℤ) - ((ell : ℤ) + 1) * (k : ℤ)) +\n        davisSimayOneRedCount ((n : ℤ) - ((ell : ℤ) + 2) * (k : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "1063458f50af5c9593a46dcf9e078af20c361e75fcd04b156f1db7f199c796f1"
+  },
+  "target_id": "proposition"
+}
