@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090033-A2B9-DavisSimayConjecture344MaximalCompositionRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R(n,k,\\ell)$ be the total number of occurrences of maximal runs of exactly $\\ell$ consecutive parts equal to $k$ over all ordered compositions of $n$. A composition contributes once for each such occurrence. Is the following identity true for every nonnegative integer $n$ and all positive integers $k$ and $\\ell$?\n\n$$\nR(n,k,\\ell)=a(1,n-k\\ell)-2a\\bigl(1,n-(\\ell+1)k\\bigr)+a\\bigl(1,n-(\\ell+2)k\\bigr).\n$$",
+          "title": "Davis–Simay Conjecture 3.44 on maximal runs in integer compositions",
+          "value": "The formula refines the all-length count in Proposition 3.40 by giving an exact count for each run length and part size."
+        },
+        "zh": {
+          "statement": "记 $R(n,k,\\ell)$ 为 $n$ 的所有有序分拆中，由恰好 $\\ell$ 个连续的 $k$ 组成的极大连续段的出现总次数。同一分拆中的每次出现分别计数。对每个非负整数 $n$ 和任意正整数 $k,\\ell$，下列等式是否成立？\n\n$$\nR(n,k,\\ell)=a(1,n-k\\ell)-2a\\bigl(1,n-(\\ell+1)k\\bigr)+a\\bigl(1,n-(\\ell+2)k\\bigr).\n$$",
+          "title": "Davis–Simay 猜想 3.44：整数有序分拆中的极大连续段",
+          "value": "该式把命题 3.40 对所有长度合计的结果细化到每一种连续段长度和部件大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert Davis",
+          "Greg Simay"
+        ],
+        "locator": "§3.5, Conjecture 3.44, printed and PDF p. 16. The run definition and negative-index convention are on p. 15 before and in Proposition 3.40. Definition 1.1 on p. 1 defines a(1,m).",
+        "path": "README.md",
+        "prior_credit": "Gregory L. Simay recorded the same identity as Conjecture 2 in OEIS A034007 on 20 February 2018. Davis and Simay restated it as Conjecture 3.44 in 2020. The TrureTuring dossier reports a proof of the full identity with marked occurrences and signed tiling indices.",
+        "revision": "574ba937900be7448dcf5124c20a402bb4b0c6d9",
+        "sha256": "ae6a6ad0b8df8a8b13774e01593d8649e8bc83cfb3b04f5de53a8cad1501c4e3"
+      },
+      "state": "preparing",
+      "target_digest": "1063458f50af5c9593a46dcf9e078af20c361e75fcd04b156f1db7f199c796f1"
+    }
+  }
 }
